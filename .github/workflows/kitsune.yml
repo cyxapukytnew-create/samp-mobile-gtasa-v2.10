@@ -5,21 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: git clone --depth=1 --recurse-submodules https://github.com/${{ github.repository }}.git .
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install numpy
-      - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.1.8937393" "cmake;3.22.1"
-      - run: bash gradlew assembleDebug -PskipGtasaCheck=true --continue 2>&1 | tee build.log
-        shell: bash
-      - name: ERRORS
-        if: failure()
-        run: grep -nE -m 25 -A3 'error:|FAILED:|What went wrong|No such file' build.log
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kitsune-apk
-          path: '**/*.apk'
+      - name: WHERE BASS
+        run: |
+          grep -rniwE 'bass|libbass|bass\.h|bass\.so' --include=*.txt --include=*.gradle --include=*.cmake --include=*.md --include=*.py . | cut -c1-200 | head -40
+          echo ---- FILES ----
+          find . -iname '*bass*' -not -path './.git/*'
