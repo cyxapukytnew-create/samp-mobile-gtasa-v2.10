@@ -15,8 +15,9 @@ jobs:
       - name: FIX BASS
         run: |
           cd app/src/main/cpp/SAMPMOBILE/Deps/Bass
-          cp Bass.h bass.h
-          cp Bass_fx.h bass_fx.h
+          sed -i '1i #pragma once' Bass_fx.h
+          ln -s Bass.h bass.h
+          ln -s Bass_fx.h bass_fx.h
       - run: pip install numpy
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.1.8937393" "cmake;3.22.1"
       - run: bash gradlew assembleDebug -PskipGtasaCheck=true --continue 2>&1 | tee build.log
