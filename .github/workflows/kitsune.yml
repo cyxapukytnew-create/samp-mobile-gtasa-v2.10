@@ -14,8 +14,8 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.1.8937393" "cmake;3.22.1"
-      - run: bash gradlew assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
-        with:
-          name: kitsune-apk
-          path: '**/*.apk'
+            - run: bash gradlew assembleDebug --continue 2>&1 | tee build.log
+        shell: bash
+      - name: ERRORS
+        if: failure()
+        run: grep -nE -m 25 -A3 'error:|FAILED:|What went wrong|No such file' build.log
