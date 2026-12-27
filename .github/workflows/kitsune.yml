@@ -14,7 +14,7 @@ jobs:
           python-version: '3.12'
       - run: pip install numpy
       - run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;25.1.8937393" "cmake;3.22.1"
-            - run: bash gradlew assembleDebug --continue 2>&1 | tee build.log
+            - run: bash gradlew assembleDebug  --continue 2>&1 | tee build.log
         shell: bash
       - name: ERRORS
         if: failure()
